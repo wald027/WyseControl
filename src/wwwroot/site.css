@@ -83,6 +83,11 @@ body {
     background: #d32f2f;
 }
 
+.btn-small {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
 .info-row {
     display: flex;
     justify-content: space-between;
@@ -94,6 +99,55 @@ body {
 .info-row:last-child {
     border-bottom: none;
     margin-bottom: 0;
+}
+
+.download-list {
+    margin-top: 15px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.download-item {
+    border-top: 1px solid #333;
+    padding: 14px 0;
+}
+
+.download-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.download-progress {
+    background: #333;
+    border-radius: 8px;
+    height: 10px;
+    overflow: hidden;
+}
+
+.download-progress div {
+    background: #0078d4;
+    height: 100%;
+}
+
+.download-meta {
+    color: #bbb;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.download-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.download-empty {
+    border-top: 1px solid #333;
+    color: #999;
+    margin-top: 15px;
+    padding-top: 15px;
 }
 
 .modal-overlay {

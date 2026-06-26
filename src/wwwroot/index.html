@@ -64,6 +64,54 @@
 
         <div class="card">
 
+            <h2>Downloads</h2>
+
+            <div class="info-row">
+                <span>Status</span>
+                <span id="downloadStatus"></span>
+            </div>
+
+            <div class="info-row">
+                <span>State</span>
+                <span id="downloadState"></span>
+            </div>
+
+            <div class="info-row">
+                <span>Torrents</span>
+                <span id="downloadActive"></span>
+            </div>
+
+            <div class="info-row">
+                <span>Download</span>
+                <span id="downloadSpeed"></span>
+            </div>
+
+            <div class="info-row">
+                <span>Upload</span>
+                <span id="uploadSpeed"></span>
+            </div>
+
+            <div class="button-group">
+
+                <button class="btn btn-primary"
+                        onclick="startDownloads()">
+                    Start
+                </button>
+
+                <button class="btn btn-warning"
+                        onclick="stopDownloads()">
+                    Stop
+                </button>
+
+            </div>
+
+            <div id="downloadList"
+                 class="download-list">
+            </div>
+
+        </div>
+        <div class="card">
+
             <h2>Traffic</h2>
 
             <div class="info-row">

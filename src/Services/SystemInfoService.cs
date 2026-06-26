@@ -8,14 +8,18 @@ public class SystemInfoService
     private readonly IVnStatService _vnStatService;
     private readonly IVpnService _vpnService;
     private readonly IHttpClientFactory _httpClientFactory;
+    private readonly IQbittorrentService _qbittorrentService;
 
     public SystemInfoService(
         IHttpClientFactory httpClientFactory,
-        IVnStatService vnStatService, IVpnService vpnService)
+        IVnStatService vnStatService,
+        IVpnService vpnService,
+        IQbittorrentService qbittorrentService)
     {
         _httpClientFactory = httpClientFactory;
         _vnStatService = vnStatService;
         _vpnService = vpnService;
+        _qbittorrentService = qbittorrentService;
     }
 
     public async Task<StatusResponse> GetStatus(
@@ -31,7 +35,8 @@ public class SystemInfoService
             CpuUsage = GetCpuUsage(),
             Timestamp = DateTime.UtcNow,
             Traffic = await _vnStatService.GetTrafficAsync(),
-            RoutingMode = await _vpnService.GetRoutingModeAsync()
+            RoutingMode = await _vpnService.GetRoutingModeAsync(),
+            Downloads = await _qbittorrentService.GetStatusAsync()
         };
     }
 
@@ -142,7 +147,8 @@ public class SystemInfoService
             return 0;
         }
     }
-        private static CpuStat ReadCpuStat()
+
+    private static CpuStat ReadCpuStat()
     {
         var line =
             File.ReadLines("/proc/stat")
@@ -168,7 +174,8 @@ public class SystemInfoService
             Total = total
         };
     }
-        private class CpuStat
+
+    private class CpuStat
     {
         public long Idle { get; set; }
 

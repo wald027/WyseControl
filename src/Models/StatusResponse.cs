@@ -19,4 +19,6 @@ public class StatusResponse
     public TrafficSummary Traffic { get; set; } = new();
 
     public string RoutingMode { get; set; } = "";
+
+    public DownloadStatus Downloads { get; set; } = new();
 }
